@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>管理后台 - 政策搜索平台</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .admin-container {
+            max-width: 1400px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        .admin-header {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            margin-bottom: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .admin-title {
+            font-size: 1.75rem;
+            color: var(--text-primary);
+            margin: 0;
+        }
+
+        .admin-tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .admin-tab {
+            padding: 0.75rem 1.5rem;
+            background: white;
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: var(--transition-base);
+            font-weight: 600;
+        }
+
+        .admin-tab.active {
+            background: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+
+        .admin-panel {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            display: none;
+        }
+
+        .admin-panel.active {
+            display: block;
+        }
+
+        .table-container {
+            overflow-x: auto;
+            margin-top: 1.5rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        th {
+            background: var(--background-secondary);
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        tr:hover {
+            background: var(--background-secondary);
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .btn-edit {
+            padding: 0.5rem 1rem;
+            background: var(--info-color);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.875rem;
+        }
+
+        .btn-delete {
+            padding: 0.5rem 1rem;
+            background: var(--danger-color);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.875rem;
+        }
+
+        .form-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .form-field {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .form-field label {
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .form-field input,
+        .form-field select,
+        .form-field textarea {
+            padding: 0.75rem;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+
+        .form-field textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+            justify-content: flex-end;
+        }
+
+        .stats-overview {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-box {
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-hover));
+            color: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .stat-box h3 {
+            margin: 0;
+            font-size: 2rem;
+        }
+
+        .stat-box p {
+            margin: 0.5rem 0 0 0;
+            opacity: 0.9;
+        }
+    </style>
+</head>
+<body>
+    <!-- 顶部导航 -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <h1>🔧 管理后台</h1>
+                <p>Policy Management System</p>
+            </div>
+            <nav class="nav">
+                <a href="index-backend.html">返回首页</a>
+                <a href="#dashboard" class="active">控制台</a>
+                <a href="#logout">退出</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="admin-container">
+        <!-- 管理后台头部 -->
+        <div class="admin-header">
+            <div>
+                <h1 class="admin-title">政策管理系统</h1>
+                <p style="color: var(--text-secondary); margin-top: 0.5rem;">管理和维护政策数据库</p>
+            </div>
+            <button class="btn btn-primary" id="addPolicyBtn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="12" y1="5" x2="12" y2="19"></line>
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                </svg>
+                添加新政策
+            </button>
+        </div>
+
+        <!-- 统计概览 -->
+        <div class="stats-overview">
+            <div class="stat-box" style="background: linear-gradient(135deg, #667eea, #764ba2);">
+                <h3 id="adminTotalPolicies">0</h3>
+                <p>政策总数</p>
+            </div>
+            <div class="stat-box" style="background: linear-gradient(135deg, #f093fb, #f5576c);">
+                <h3 id="adminCategories">0</h3>
+                <p>政策分类</p>
+            </div>
+            <div class="stat-box" style="background: linear-gradient(135deg, #4facfe, #00f2fe);">
+                <h3 id="adminTodayAdded">0</h3>
+                <p>今日新增</p>
+            </div>
+            <div class="stat-box" style="background: linear-gradient(135deg, #43e97b, #38f9d7);">
+                <h3 id="adminRecentUpdates">0</h3>
+                <p>近期更新</p>
+            </div>
+        </div>
+
+        <!-- 标签页 -->
+        <div class="admin-tabs">
+            <button class="admin-tab active" data-tab="policies">政策列表</button>
+            <button class="admin-tab" data-tab="add">添加政策</button>
+            <button class="admin-tab" data-tab="stats">数据统计</button>
+        </div>
+
+        <!-- 政策列表面板 -->
+        <div class="admin-panel active" id="policies-panel">
+            <h2>政策列表管理</h2>
+            <div class="table-container">
+                <table id="policiesTable">
+                    <thead>
+                        <tr>
+                            <th>编号</th>
+                            <th>标题</th>
+                            <th>分类</th>
+                            <th>发布部门</th>
+                            <th>发布日期</th>
+                            <th>操作</th>
+                        </tr>
+                    </thead>
+                    <tbody id="policiesTableBody">
+                        <!-- 数据将通过JavaScript动态加载 -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- 添加/编辑政策面板 -->
+        <div class="admin-panel" id="add-panel">
+            <h2 id="formTitle">添加新政策</h2>
+            <form id="policyForm">
+                <input type="hidden" id="policyId">
+                <div class="form-container">
+                    <div class="form-field">
+                        <label for="policyTitle">政策标题 *</label>
+                        <input type="text" id="policyTitle" required placeholder="请输入政策标题">
+                    </div>
+                    <div class="form-field">
+                        <label for="policyCategory">政策分类 *</label>
+                        <select id="policyCategory" required>
+                            <option value="">请选择分类</option>
+                            <option value="教育">教育政策</option>
+                            <option value="就业">就业政策</option>
+                            <option value="创业">创业政策</option>
+                            <option value="税收">税收优惠</option>
+                            <option value="科技">科技创新</option>
+                            <option value="民生">民生保障</option>
+                        </select>
+                    </div>
+                    <div class="form-field">
+                        <label for="policyDepartment">发布部门 *</label>
+                        <input type="text" id="policyDepartment" required placeholder="例如：教育部">
+                    </div>
+                    <div class="form-field">
+                        <label for="policyDate">发布日期 *</label>
+                        <input type="date" id="policyDate" required>
+                    </div>
+                </div>
+                <div class="form-field" style="margin-top: 1rem;">
+                    <label for="policyDescription">政策概述 *</label>
+                    <textarea id="policyDescription" required placeholder="请输入政策概述（100-200字）"></textarea>
+                </div>
+                <div class="form-field" style="margin-top: 1rem;">
+                    <label for="policyContent">政策详情 *</label>
+                    <textarea id="policyContent" required placeholder="请输入政策详细内容" style="min-height: 200px;"></textarea>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" id="cancelBtn">取消</button>
+                    <button type="submit" class="btn btn-primary">保存</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- 数据统计面板 -->
+        <div class="admin-panel" id="stats-panel">
+            <h2>数据统计分析</h2>
+            <div style="margin-top: 2rem;">
+                <h3>按分类统计</h3>
+                <div id="categoryStats" style="margin-top: 1rem;">
+                    <!-- 统计数据将通过JavaScript动态加载 -->
+                </div>
+            </div>
+            <div style="margin-top: 2rem;">
+                <h3>最近添加的政策</h3>
+                <div id="recentPolicies" style="margin-top: 1rem;">
+                    <!-- 最近政策将通过JavaScript动态加载 -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast 通知容器 -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <!-- 页脚 -->
+    <footer class="footer" style="margin-top: 4rem;">
+        <div class="container">
+            <p>&copy; 2025 政策搜索平台管理系统. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="admin.js"></script>
+</body>
+</html>
