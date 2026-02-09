@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>政策搜索平台 - Policy Search System (后端版)</title>
+    <title>固废政策搜索平台 - Solid Waste Policy Search (后端版)</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -11,8 +11,8 @@
     <header class="header">
         <div class="container">
             <div class="logo">
-                <h1>🏛️ 政策搜索平台</h1>
-                <p>Policy Search System</p>
+                <h1>固废政策搜索平台</h1>
+                <p>Solid Waste Policy Search</p>
             </div>
             <nav class="nav">
                 <a href="#home" class="active">首页</a>
@@ -27,7 +27,7 @@
     <section class="search-section">
         <div class="container">
             <div class="search-box">
-                <input type="text" id="searchInput" placeholder="请输入关键词搜索政策..." />
+                <input type="text" id="searchInput" placeholder="搜索固废处理、环保政策、矿业固废等..." />
                 <button id="searchBtn">
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
                         <circle cx="11" cy="11" r="8"></circle>
@@ -89,12 +89,12 @@
             <!-- 分类筛选 -->
             <div class="filter-tabs" style="margin-top: 1.5rem;">
                 <button class="filter-btn active" data-category="all">全部政策</button>
-                <button class="filter-btn" data-category="教育">📚 教育政策</button>
-                <button class="filter-btn" data-category="就业">💼 就业政策</button>
-                <button class="filter-btn" data-category="创业">🚀 创业政策</button>
-                <button class="filter-btn" data-category="税收">💰 税收优惠</button>
-                <button class="filter-btn" data-category="科技">🔬 科技创新</button>
-                <button class="filter-btn" data-category="民生">🏠 民生保障</button>
+                <button class="filter-btn" data-category="大宗固废">🏭 大宗固废</button>
+                <button class="filter-btn" data-category="一般工业固废">🏗️ 工业固废</button>
+                <button class="filter-btn" data-category="危险废物">⚠️ 危险废物</button>
+                <button class="filter-btn" data-category="建筑垃圾">🏢 建筑垃圾</button>
+                <button class="filter-btn" data-category="生活垃圾">🗑️ 生活垃圾</button>
+                <button class="filter-btn" data-category="其他固废">📦 其他固废</button>
             </div>
         </div>
     </section>
@@ -183,7 +183,8 @@
     <!-- 页脚 -->
     <footer class="footer">
         <div class="container">
-            <p>&copy; 2025 政策搜索平台. All rights reserved.</p>
+            <p>&copy; 2025 固废政策搜索平台. All rights reserved.</p>
+            <p>专注于固体废弃物处理与环保政策 | 为大学生竞赛开发</p>
             <p>为大学生竞赛及软件著作权申请开发 | 后端版本</p>
         </div>
     </footer>
